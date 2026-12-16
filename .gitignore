@@ -1,0 +1,97 @@
+# ==============================================================================
+# HYPERION — AI Video Editor (.gitignore)
+# Safe exclusions for Windows / Python / PySide6 / Nuitka / FFmpeg workflows
+# ==============================================================================
+
+# --- Secrets, Credentials & Local Environment ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.keystore
+*credentials*.json
+*client_secret*.json
+service_account*.json
+
+# --- Virtual Environments ---
+.venv/
+.build_venv/
+venv/
+env/
+ENV/
+
+# --- Python Bytecode & Caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+
+# --- Packaging, Compiled Builds & Frozen Release Artifacts ---
+build/
+dist/
+deployment/
+release/
+*.build/
+*.dist/
+*.onefile-build/
+*.exe
+*.msi
+*.dll
+*.so
+*.dylib
+nuitka-crash-report.xml
+
+# --- External GPLv3 FFmpeg / FFprobe Binaries (Never Redistribute) ---
+FFmpeg/
+FFprobe/
+ffmpeg.exe
+ffprobe.exe
+
+# --- Runtime User Data, Caches, Logs & Local Models ---
+input/
+output/
+previews/
+logs/
+cache/
+autosaves/
+settings/
+models/
+temp/
+tmp/
+*.log
+*.tmp
+*.partial.*
+*.recovery.json
+*.revision.json
+*.bak
+
+# --- Private / Generated Test Media & Duplicate Assets (matches asset_whitelist.json) ---
+tests/sample_media/
+assets/sound_effects/sfx_*_[0-9]*.wav
+assets/luts/warm_amber_test.cube
+music/test_bgm.*
+
+# --- One-off Local Diagnostic Scratch Scripts ---
+dwm_test.py
+qt_persistent_test.py
+qt_smoke_test.py
+qt_window_diagnostic.py
+
+# --- IDE & OS Metadata ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~

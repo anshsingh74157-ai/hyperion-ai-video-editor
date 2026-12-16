@@ -1,0 +1,148 @@
+{
+  "product": "AI Video Editor",
+  "version": "1.0.0",
+  "release_identifier": "v1.0.0-rc1",
+  "release_stage": "Release Candidate (Internal Evaluation Only)",
+  "public_release_decision": "NO-GO",
+  "generated_utc": "2026-12-14T14:43:12Z",
+  "build_toolchain": {
+    "python": "3.12.10",
+    "pyside6": "6.12.1",
+    "nuitka": "4.1.1",
+    "inno_setup": "6.7.3",
+    "dev_host_os": "Windows 11 Home Single Language 26H2 (Build 26300.10251)"
+  },
+  "compliance_and_signing": {
+    "code_signed": false,
+    "installer_authenticode": "NotSigned",
+    "portable_exe_authenticode": "NotSigned",
+    "ffmpeg_strategy": "Option A - External User-Configured FFmpeg/FFprobe",
+    "gplv3_ffmpeg_bundled": false,
+    "secrets_or_env_bundled": false,
+    "clean_windows_validation": "BLOCKED / NOT VERIFIED"
+  },
+  "portable_bundle": {
+    "path": "release/portable/AI Video Editor",
+    "file_count": 197,
+    "total_bytes": 434066968,
+    "hygiene_violations": 0
+  },
+  "regression_verified_in_phase15a": {
+    "env_check": "9/9 PASS (EXIT 0)",
+    "test_core_modules": "100% PASS (EXIT 0)",
+    "test_real_world_validation": "7/7 PASS (EXIT 0)",
+    "test_phase8_modules": "5/5 PASS (EXIT 0)",
+    "test_phase9_modules": "8/8 PASS (EXIT 0)",
+    "test_phase10_reliability": "14/14 PASS (EXIT 0)",
+    "test_phase11_modules": "23/23 PASS (EXIT 0)",
+    "test_phase12_modules": "14/14 PASS (EXIT 0)",
+    "test_phase13a_foundation": "7/7 PASS (EXIT 0)",
+    "test_phase13b_media": "7/7 PASS (EXIT 0)",
+    "test_phase13c_timeline": "6/6 PASS (EXIT 0)",
+    "test_phase13d_inspector": "7/7 PASS (EXIT 0 standalone; 1 borderline 35s wait timeout observed earlier under CPU contention)",
+    "test_phase13e_ai_assistant": "6/6 PASS (EXIT 0)",
+    "test_phase13f_export": "10/10 PASS (EXIT 0)",
+    "test_phase13g_ui": "8/8 PASS (EXIT 0)",
+    "test_phase14a_packaging_readiness": "9/9 PASS (EXIT 0)",
+    "test_phase14b_portable": "3/3 PASS (EXIT 0)",
+    "test_phase14c_installer": "8/8 PASS (EXIT 0)"
+  },
+  "artifacts": [
+    {
+      "path": "release/installer/AI Video Editor Setup.exe",
+      "bytes": 105829338,
+      "sha256": "E255A3F95F1EC0A6EFD03AC2E25A13AA4E6E2FA901BA4BEDEF884C9749122348",
+      "pe_file_version": "1.0.0.0",
+      "pe_product_version": "1.0.0",
+      "authenticode_status": "NotSigned"
+    },
+    {
+      "path": "release/portable/AI Video Editor/AI Video Editor.exe",
+      "bytes": 93851648,
+      "sha256": "9B39A03EE70E0A2A8446F6E3D454E145DC318D7105E0D94BAFA2E418CD3BA233",
+      "pe_file_version": "",
+      "pe_product_version": "",
+      "authenticode_status": "NotSigned"
+    },
+    {
+      "path": "pysidedeploy.spec",
+      "bytes": 1516,
+      "sha256": "8D231D9B40D622824251B73C4AE5C9E60E1612819215CE808BAB47E8DE05580C"
+    },
+    {
+      "path": "ai_video_editor.pyproject",
+      "bytes": 1870,
+      "sha256": "07EE152FCD0F458AAB51467E9BCB614BBDCDCCA5424F3EFDEFF58F5BB49386D5"
+    },
+    {
+      "path": "packaging/installer.iss",
+      "bytes": 3951,
+      "sha256": "0057585F0FB0880408BF7F696681136B27D571DAE6580080EC576A2D20F87BAF"
+    },
+    {
+      "path": "packaging/build_portable.py",
+      "bytes": 7473,
+      "sha256": "AC95C4A326AE8E059FE91FC2B599FDDA2AD09D8DD0242ED78C7B8D41CC6DCCB5"
+    },
+    {
+      "path": "packaging/build_installer.py",
+      "bytes": 3164,
+      "sha256": "0D67AF0BDA62C64895A0A173007652FBE6199843B9F18BCE0C167DC98BACE2CF"
+    },
+    {
+      "path": "packaging/asset_whitelist.json",
+      "bytes": 1507,
+      "sha256": "89ADB431A6234F6083B8B12DAE0E0C333F01AEA5708AE63644C7E0BB5A38494A"
+    },
+    {
+      "path": "packaging/requirements-build.txt",
+      "bytes": 418,
+      "sha256": "49CFF206569C92D1448A5A0090DA68D3042F2865D414A14D3A88E03538B2FB33"
+    },
+    {
+      "path": "packaging/app_icon.ico",
+      "bytes": 20325,
+      "sha256": "4B4C40197B3EC47A13E2A0F21F5FE94226372C3C3259AEDCC9999F1E7AA814DF"
+    },
+    {
+      "path": "packaging/NOTICE.txt",
+      "bytes": 1241,
+      "sha256": "A11305DD8736AD8DA6C76C0F36D256971964D8A89A50514ECB82A4F1D4187923"
+    },
+    {
+      "path": "README.md",
+      "bytes": 35846,
+      "sha256": "515398BA9858A5A121AD881FD8925BCA964314DED1300DF5591ADA7B67F41D9A"
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "bytes": 9260,
+      "sha256": "549965CDA7EDE49DBD2C29BA1F5E15F4CB985CF0A829D2EC84EC03E8E63DBC72"
+    },
+    {
+      "path": "RELEASE_CHECKLIST.md",
+      "bytes": 7550,
+      "sha256": "2BC455E7A94A3F0948F168ADC85D2FF00263F6EF5E74FA44959E879B42EE2572"
+    },
+    {
+      "path": "FFMPEG_DISTRIBUTION_DECISION.md",
+      "bytes": 6861,
+      "sha256": "956202324D2AA6BCDFFBA3B50720461CC688319AB59967DDF10CD8AA1A9CB72B"
+    },
+    {
+      "path": "BUILD_GUIDE.md",
+      "bytes": 6837,
+      "sha256": "C92D3F4BF356E1D246CCCF5BCA59629DBA85642194A57D17FCDF0B79F5A98A85"
+    },
+    {
+      "path": "INSTALLATION_GUIDE.md",
+      "bytes": 8717,
+      "sha256": "D29787E8E70E4B39D51CDA20A2261D3D4BBB7C9CA432F381315BB4CCFF4F8C90"
+    },
+    {
+      "path": "PHASE14D_VALIDATION_REPORT.md",
+      "bytes": 12082,
+      "sha256": "FB606BBC60C3272A063D7E6544B96983D84C5954EC609A997FF88FBF2C35463A"
+    }
+  ]
+}

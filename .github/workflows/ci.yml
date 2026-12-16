@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Syntax, Imports & Guardrail Checks (Windows)
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install Python dependencies (headless CI subset)
+        run: |
+          python -m pip install --upgrade pip
+          pip install "pydantic>=2.7.0" "python-dotenv>=1.0.1" "tqdm>=4.66.0" "numpy>=1.26.0" "google-genai>=3.2.0" "PySide6>=6.7.0"
+
+      - name: Bytecode syntax check
+        run: python -m compileall -q app.py main.py config core ui tests
+
+      - name: Module import & safety guardrail checks
+        shell: pwsh
+        run: |
+          @'
+          import os
+          from pathlib import Path
+          from PySide6.QtWidgets import QApplication
+
+          import config.branding as branding
+          import config.runtime_paths as runtime_paths
+          from config.settings import Settings
+          from core.ai_assistant import AIAction, SUPPORTED_AI_OPERATIONS, validate_ai_actions
+          from core.creative_timeline import create_creative_project
+          from ui.theme import apply_studio_theme
+          from ui.widgets import workspace_stubs
+
+          assert branding.PRODUCT_NAME == "HYPERION"
+          assert branding.DATA_DIR_NAME == "AI Video Editor"
+          assert runtime_paths.APP_DIR_NAME == "AI Video Editor"
+
+          s = Settings()
+          assert s.gemini_allow_api is False, "gemini_allow_api must default to False"
+          assert "exec" not in SUPPORTED_AI_OPERATIONS
+          assert "shell" not in SUPPORTED_AI_OPERATIONS
+
+          # Validate whitelist blocks unsafe commands
+          import tempfile
+          with tempfile.TemporaryDirectory() as td:
+              proj = create_creative_project("ci_guard", output_path=Path(td) / "p.json", overwrite=True)
+              bad = [
+                  AIAction(operation="run_shell", target_kind="project", params={"cmd": "echo nope"}),
+                  AIAction(operation="run_ffmpeg", target_kind="project", params={"args": "-version"}),
+              ]
+              valid, rejected = validate_ai_actions(bad, proj)
+              assert len(valid) == 0 and len(rejected) == 2
+
+          # Verify dead stub cleanup & centralized PromptBar QSS
+          stubs_file = Path("ui/widgets/workspace_stubs.py")
+          assert stubs_file.stat().st_size < 6000
+          stub_classes = [
+              name for name, obj in vars(workspace_stubs).items()
+              if isinstance(obj, type) and obj.__module__ == workspace_stubs.__name__
+          ]
+          assert stub_classes == ["EffectsBrowserPanel"], stub_classes
+          pb_src = Path("ui/components/hyperion_prompt_bar.py").read_text(encoding="utf-8")
+          assert "setStyleSheet(" not in pb_src
+
+          # Verify no .env or FFmpeg executables exist in repo checkout
+          assert not Path(".env").exists(), ".env must never be committed"
+          for name in ("ffmpeg.exe", "ffprobe.exe"):
+              hits = list(Path(".").rglob(name))
+              assert not hits, f"Binary must not be tracked: {hits}"
+
+          # Headless Qt smoke initialization of theme
+          app = QApplication.instance() or QApplication([])
+          apply_studio_theme(app)
+          print("CI_GUARDRAILS_OK")
+          '@ | python -

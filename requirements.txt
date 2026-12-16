@@ -1,0 +1,18 @@
+# Core configuration, environment & validation
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+tqdm>=4.66.0
+
+# Signal processing, beat detection & SFX generation (Phase 11B/11E)
+numpy>=1.26.0
+
+# Phase 8: AI Speech Intelligence
+faster-whisper>=1.0.0
+ctranslate2>=4.0.0
+av>=11.0.0,<14.0.0
+
+# Phase 9 & 10C: Gemini Multimodal Vision
+google-genai>=3.2.0
+
+# Phase 13: Desktop Video Editor UI & Multimedia Playback
+PySide6>=6.7.0

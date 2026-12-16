@@ -1,0 +1,53 @@
+{
+  "description": "Explicit packaging asset whitelist for Phase 14B standalone Windows portable release.",
+  "whitelisted_files": [
+    {
+      "source": "assets/sound_effects/sfx_whoosh.wav",
+      "dest": "assets/sound_effects/sfx_whoosh.wav",
+      "reason": "Canonical starter SFX (whoosh)"
+    },
+    {
+      "source": "assets/sound_effects/sfx_pop.wav",
+      "dest": "assets/sound_effects/sfx_pop.wav",
+      "reason": "Canonical starter SFX (pop)"
+    },
+    {
+      "source": "assets/sound_effects/sfx_impact_hit.wav",
+      "dest": "assets/sound_effects/sfx_impact_hit.wav",
+      "reason": "Canonical starter SFX (impact_hit)"
+    },
+    {
+      "source": "assets/sound_effects/sfx_riser.wav",
+      "dest": "assets/sound_effects/sfx_riser.wav",
+      "reason": "Canonical starter SFX (riser)"
+    },
+    {
+      "source": "assets/luts/golden_punch.cube",
+      "dest": "assets/luts/golden_punch.cube",
+      "reason": "Canonical bundled 3D LUT preset"
+    },
+    {
+      "source": "music/commercial_120bpm_bed.wav",
+      "dest": "music/commercial_120bpm_bed.wav",
+      "reason": "Royalty-free starter commercial 120 BPM backing track"
+    }
+  ],
+  "excluded_patterns": [
+    "assets/sound_effects/sfx_*_[0-9]*.wav",
+    "assets/luts/warm_amber_test.cube",
+    "music/test_bgm.*",
+    "input/",
+    "output/",
+    "previews/",
+    "tests/",
+    ".venv/",
+    ".build_venv/",
+    ".env",
+    "__pycache__/",
+    "*.log",
+    "FFmpeg/",
+    "FFprobe/",
+    "ffmpeg.exe",
+    "ffprobe.exe"
+  ]
+}

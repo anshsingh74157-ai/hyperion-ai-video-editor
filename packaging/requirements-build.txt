@@ -1,0 +1,17 @@
+# Phase 14B Pinned Standalone Build Environment Requirements
+# Runtime dependencies matching verified .venv (Python 3.12.10)
+pydantic==2.14.3
+python-dotenv==1.2.4
+tqdm==4.70.1
+numpy==2.5.5
+faster-whisper==1.2.1
+ctranslate2==4.9.0
+av==13.1.0
+google-genai==3.3.0
+onnxruntime==1.32.0
+PySide6==6.12.1
+
+# Packaging & Nuitka build dependencies (paired with PySide6 6.12.1)
+Nuitka==4.1.1
+ordered-set==4.1.0
+zstandard==0.25.0

@@ -1,0 +1,18 @@
+AI Video Editor Studio — Standalone Portable Windows Release (Phase 14B)
+
+Runtime Components:
+- Desktop UI & Multimedia: Python 3.12.10 + PySide6 / Qt for Python 6.12.1 (LGPLv3 / Qt OSS notices apply)
+- Executable Packaging: Nuitka 4.1.1 standalone build + MinGW64 C toolchain
+- Speech & ML Inference: faster-whisper 1.2.1 (MIT), CTranslate2 4.9.0 (MIT), ONNX Runtime 1.32.0 (MIT), NumPy, PyAV
+- Optional Cloud Vision: google-genai SDK (disabled by default; user supplies own key inside %LOCALAPPDATA%\AI Video Editor\.env)
+
+External FFmpeg / FFprobe Policy:
+- This portable build does NOT redistribute external GPLv3 FFmpeg/FFprobe binaries.
+- See FFMPEG_DISTRIBUTION_DECISION.md in this folder for audited build capabilities and licensing obligations.
+- To enable video import, hardware NVENC/CPU encoding, and audio mixing, install FFmpeg separately (or configure an existing local C:\ffmpeg\bin installation) via:
+    File -> Studio Settings -> External FFmpeg & FFprobe Binaries
+
+User Data Location (Writable):
+- Settings, projects, autosaves, logs, previews, downloaded Whisper models, and exports are written exclusively under:
+    %LOCALAPPDATA%\AI Video Editor\
+- This portable application folder may remain read-only at runtime.
